@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 650px;
+                 background-color: #1a1a2e;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 2, "color": {"background": "#45B7D1", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u7814\u7a76", "label": "\u7814\u7a76", "shape": "dot", "size": 64, "title": "\u003cb\u003e\u7814\u7a76\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 487\u003cbr\u003e\u4e3b\u9898: \u8de8\u6587\u5316\u7ffb\u8bd1\u4e0e\u6587\u521b"}, {"borderWidth": 2, "color": {"background": "#4ECDC4", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u9ec4\u6885\u620f", "label": "\u9ec4\u6885\u620f", "shape": "dot", "size": 79, "title": "\u003cb\u003e\u9ec4\u6885\u620f\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 3144\u003cbr\u003e\u4e3b\u9898: \u4f20\u7edf\u97f3\u4e50\u4e0e\u5531\u8154\u4f20\u627f"}, {"borderWidth": 2, "color": {"background": "#4ECDC4", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u53d1\u5c55", "label": "\u53d1\u5c55", "shape": "dot", "size": 67, "title": "\u003cb\u003e\u53d1\u5c55\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 746\u003cbr\u003e\u4e3b\u9898: \u4f20\u7edf\u97f3\u4e50\u4e0e\u5531\u8154\u4f20\u627f"}, {"borderWidth": 2, "color": {"background": "#45B7D1", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u6587\u5316", "label": "\u6587\u5316", "shape": "dot", "size": 68, "title": "\u003cb\u003e\u6587\u5316\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 838\u003cbr\u003e\u4e3b\u9898: \u8de8\u6587\u5316\u7ffb\u8bd1\u4e0e\u6587\u521b"}, {"borderWidth": 2, "color": {"background": "#45B7D1", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u4f20\u7edf", "label": "\u4f20\u7edf", "shape": "dot", "size": 62, "title": "\u003cb\u003e\u4f20\u7edf\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 401\u003cbr\u003e\u4e3b\u9898: \u8de8\u6587\u5316\u7ffb\u8bd1\u4e0e\u6587\u521b"}, {"borderWidth": 2, "color": {"background": "#45B7D1", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u4f20\u64ad", "label": "\u4f20\u64ad", "shape": "dot", "size": 65, "title": "\u003cb\u003e\u4f20\u64ad\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 550\u003cbr\u003e\u4e3b\u9898: \u8de8\u6587\u5316\u7ffb\u8bd1\u4e0e\u6587\u521b"}, {"borderWidth": 2, "color": {"background": "#45B7D1", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u827a\u672f", "label": "\u827a\u672f", "shape": "dot", "size": 64, "title": "\u003cb\u003e\u827a\u672f\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 459\u003cbr\u003e\u4e3b\u9898: \u8de8\u6587\u5316\u7ffb\u8bd1\u4e0e\u6587\u521b"}, {"borderWidth": 2, "color": {"background": "#4ECDC4", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u97f3\u4e50", "label": "\u97f3\u4e50", "shape": "dot", "size": 58, "title": "\u003cb\u003e\u97f3\u4e50\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 241\u003cbr\u003e\u4e3b\u9898: \u4f20\u7edf\u97f3\u4e50\u4e0e\u5531\u8154\u4f20\u627f"}, {"borderWidth": 2, "color": {"background": "#4ECDC4", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u4f20\u627f", "label": "\u4f20\u627f", "shape": "dot", "size": 62, "title": "\u003cb\u003e\u4f20\u627f\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 397\u003cbr\u003e\u4e3b\u9898: \u4f20\u7edf\u97f3\u4e50\u4e0e\u5531\u8154\u4f20\u627f"}, {"borderWidth": 2, "color": {"background": "#4ECDC4", "border": "#333333", "highlight": {"background": "#FFD700", "border": "#FFA500"}}, "font": {"color": "#FFFFFF"}, "id": "\u620f\u66f2", "label": "\u620f\u66f2", "shape": "dot", "size": 65, "title": "\u003cb\u003e\u620f\u66f2\u003c/b\u003e\u003cbr\u003e\u603b\u9891\u6b21: 585\u003cbr\u003e\u4e3b\u9898: \u4f20\u7edf\u97f3\u4e50\u4e0e\u5531\u8154\u4f20\u627f"}]);
+                  edges = new vis.DataSet([{"color": "rgba(128, 128, 128, 0.83)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 224", "to": "\u9ec4\u6885\u620f", "value": 224, "width": 4.283783783783784}, {"color": "rgba(128, 128, 128, 0.66)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 154", "to": "\u53d1\u5c55", "value": 154, "width": 3.1013513513513513}, {"color": "rgba(128, 128, 128, 0.64)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 144", "to": "\u6587\u5316", "value": 144, "width": 2.9324324324324325}, {"color": "rgba(128, 128, 128, 0.55)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 106", "to": "\u4f20\u7edf", "value": 106, "width": 2.2905405405405403}, {"color": "rgba(128, 128, 128, 0.51)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 90", "to": "\u4f20\u64ad", "value": 90, "width": 2.02027027027027}, {"color": "rgba(128, 128, 128, 0.54)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 101", "to": "\u827a\u672f", "value": 101, "width": 2.206081081081081}, {"color": "rgba(128, 128, 128, 0.39)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 37", "to": "\u97f3\u4e50", "value": 37, "width": 1.125}, {"color": "rgba(128, 128, 128, 0.5)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 83", "to": "\u4f20\u627f", "value": 83, "width": 1.9020270270270272}, {"color": "rgba(128, 128, 128, 0.58)", "from": "\u7814\u7a76", "title": "\u5171\u73b0\u6b21\u6570: 118", "to": "\u620f\u66f2", "value": 118, "width": 2.493243243243243}, {"color": "rgba(128, 128, 128, 1.0)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 296", "to": "\u53d1\u5c55", "value": 296, "width": 5.5}, {"color": "rgba(128, 128, 128, 0.93)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 265", "to": "\u6587\u5316", "value": 265, "width": 4.976351351351352}, {"color": "rgba(128, 128, 128, 0.88)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 244", "to": "\u620f\u66f2", "value": 244, "width": 4.621621621621622}, {"color": "rgba(128, 128, 128, 0.78)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 203", "to": "\u4f20\u7edf", "value": 203, "width": 3.9290540540540544}, {"color": "rgba(128, 128, 128, 0.82)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 219", "to": "\u827a\u672f", "value": 219, "width": 4.199324324324325}, {"color": "rgba(128, 128, 128, 0.63)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 139", "to": "\u4f20\u64ad", "value": 139, "width": 2.847972972972973}, {"color": "rgba(128, 128, 128, 0.48)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 75", "to": "\u97f3\u4e50", "value": 75, "width": 1.766891891891892}, {"color": "rgba(128, 128, 128, 0.68)", "from": "\u9ec4\u6885\u620f", "title": "\u5171\u73b0\u6b21\u6570: 162", "to": "\u4f20\u627f", "value": 162, "width": 3.2364864864864864}, {"color": "rgba(128, 128, 128, 0.73)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 181", "to": "\u6587\u5316", "value": 181, "width": 3.5574324324324325}, {"color": "rgba(128, 128, 128, 0.61)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 129", "to": "\u4f20\u7edf", "value": 129, "width": 2.679054054054054}, {"color": "rgba(128, 128, 128, 0.68)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 160", "to": "\u620f\u66f2", "value": 160, "width": 3.2027027027027026}, {"color": "rgba(128, 128, 128, 0.51)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 87", "to": "\u4f20\u64ad", "value": 87, "width": 1.9695945945945945}, {"color": "rgba(128, 128, 128, 0.42)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 52", "to": "\u97f3\u4e50", "value": 52, "width": 1.3783783783783785}, {"color": "rgba(128, 128, 128, 0.62)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 134", "to": "\u827a\u672f", "value": 134, "width": 2.7635135135135136}, {"color": "rgba(128, 128, 128, 0.61)", "from": "\u53d1\u5c55", "title": "\u5171\u73b0\u6b21\u6570: 129", "to": "\u4f20\u627f", "value": 129, "width": 2.679054054054054}, {"color": "rgba(128, 128, 128, 0.62)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 137", "to": "\u4f20\u7edf", "value": 137, "width": 2.814189189189189}, {"color": "rgba(128, 128, 128, 0.52)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 92", "to": "\u4f20\u64ad", "value": 92, "width": 2.054054054054054}, {"color": "rgba(128, 128, 128, 0.61)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 133", "to": "\u620f\u66f2", "value": 133, "width": 2.746621621621622}, {"color": "rgba(128, 128, 128, 0.59)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 122", "to": "\u827a\u672f", "value": 122, "width": 2.560810810810811}, {"color": "rgba(128, 128, 128, 0.58)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 117", "to": "\u4f20\u627f", "value": 117, "width": 2.4763513513513513}, {"color": "rgba(128, 128, 128, 0.4)", "from": "\u6587\u5316", "title": "\u5171\u73b0\u6b21\u6570: 44", "to": "\u97f3\u4e50", "value": 44, "width": 1.2432432432432434}, {"color": "rgba(128, 128, 128, 0.47)", "from": "\u4f20\u7edf", "title": "\u5171\u73b0\u6b21\u6570: 70", "to": "\u4f20\u64ad", "value": 70, "width": 1.6824324324324325}, {"color": "rgba(128, 128, 128, 0.59)", "from": "\u4f20\u7edf", "title": "\u5171\u73b0\u6b21\u6570: 124", "to": "\u620f\u66f2", "value": 124, "width": 2.5945945945945947}, {"color": "rgba(128, 128, 128, 0.51)", "from": "\u4f20\u7edf", "title": "\u5171\u73b0\u6b21\u6570: 87", "to": "\u4f20\u627f", "value": 87, "width": 1.9695945945945945}, {"color": "rgba(128, 128, 128, 0.53)", "from": "\u4f20\u7edf", "title": "\u5171\u73b0\u6b21\u6570: 96", "to": "\u827a\u672f", "value": 96, "width": 2.121621621621622}, {"color": "rgba(128, 128, 128, 0.38)", "from": "\u4f20\u7edf", "title": "\u5171\u73b0\u6b21\u6570: 33", "to": "\u97f3\u4e50", "value": 33, "width": 1.0574324324324325}, {"color": "rgba(128, 128, 128, 0.33)", "from": "\u4f20\u64ad", "title": "\u5171\u73b0\u6b21\u6570: 14", "to": "\u97f3\u4e50", "value": 14, "width": 0.7364864864864865}, {"color": "rgba(128, 128, 128, 0.43)", "from": "\u4f20\u64ad", "title": "\u5171\u73b0\u6b21\u6570: 55", "to": "\u827a\u672f", "value": 55, "width": 1.429054054054054}, {"color": "rgba(128, 128, 128, 0.4)", "from": "\u4f20\u64ad", "title": "\u5171\u73b0\u6b21\u6570: 44", "to": "\u4f20\u627f", "value": 44, "width": 1.2432432432432434}, {"color": "rgba(128, 128, 128, 0.47)", "from": "\u4f20\u64ad", "title": "\u5171\u73b0\u6b21\u6570: 70", "to": "\u620f\u66f2", "value": 70, "width": 1.6824324324324325}, {"color": "rgba(128, 128, 128, 0.5)", "from": "\u620f\u66f2", "title": "\u5171\u73b0\u6b21\u6570: 86", "to": "\u4f20\u627f", "value": 86, "width": 1.9527027027027026}, {"color": "rgba(128, 128, 128, 0.58)", "from": "\u620f\u66f2", "title": "\u5171\u73b0\u6b21\u6570: 119", "to": "\u827a\u672f", "value": 119, "width": 2.510135135135135}, {"color": "rgba(128, 128, 128, 0.41)", "from": "\u620f\u66f2", "title": "\u5171\u73b0\u6b21\u6570: 46", "to": "\u97f3\u4e50", "value": 46, "width": 1.277027027027027}, {"color": "rgba(128, 128, 128, 0.39)", "from": "\u827a\u672f", "title": "\u5171\u73b0\u6b21\u6570: 36", "to": "\u97f3\u4e50", "value": 36, "width": 1.1081081081081081}, {"color": "rgba(128, 128, 128, 0.47)", "from": "\u827a\u672f", "title": "\u5171\u73b0\u6b21\u6570: 73", "to": "\u4f20\u627f", "value": 73, "width": 1.7331081081081081}, {"color": "rgba(128, 128, 128, 0.36)", "from": "\u97f3\u4e50", "title": "\u5171\u73b0\u6b21\u6570: 25", "to": "\u4f20\u627f", "value": 25, "width": 0.9222972972972973}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"scaling": {"min": 15, "max": 60, "label": {"enabled": true, "min": 14, "max": 24, "maxVisible": 30, "drawThreshold": 5}}, "borderWidthSelected": 4, "shadow": {"enabled": true, "color": "rgba(0,0,0,0.5)", "size": 10, "x": 5, "y": 5}}, "edges": {"smooth": {"enabled": true, "type": "continuous", "forceDirection": "none"}, "hoverWidth": 1.5}, "interaction": {"hover": true, "tooltipDelay": 200, "zoomView": true, "dragView": true, "selectable": true}, "physics": {"enabled": true, "barnesHut": {"gravitationalConstant": -8000, "centralGravity": 0.05, "springLength": 250, "springConstant": 0.001, "damping": 0.9, "avoidOverlap": 0.1}, "minVelocity": 0.75, "maxVelocity": 20, "stabilization": {"enabled": true, "iterations": 100}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
